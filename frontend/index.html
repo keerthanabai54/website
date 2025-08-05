@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESGenius - ESG Compliance & Reporting Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2d5a27;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2d5a27 0%, #1e3a1a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 20px;
+            background: #4a90e2;
+            border-radius: 2px;
+            left: 8px;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 24px;
+            background: #6bb6ff;
+            border-radius: 2px;
+            left: 22px;
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #2d5a27 0%, #1e3a1a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #2d5a27;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #2d5a27 0%, #1e3a1a 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(45, 90, 39, 0.3);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .auth-tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: #64748b;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab.active {
+            color: #2d5a27;
+            border-bottom: 3px solid #2d5a27;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #1a202c;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2d5a27;
+            box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.1);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #2d5a27 0%, #1e3a1a 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(45, 90, 39, 0.2);
+        }
+
+        .form-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .form-footer a {
+            color: #2d5a27;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Payment Contact Modal Styles */
+        #paymentContactModal .form-group input,
+        #paymentContactModal .form-group textarea,
+        #paymentContactModal .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+            color: #333;
+        }
+
+        #paymentContactModal .form-group select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+
+        #paymentContactModal .form-group input:focus,
+        #paymentContactModal .form-group textarea:focus,
+        #paymentContactModal .form-group select:focus {
+            outline: none;
+            border-color: #2d5a27;
+            box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2d5a27 0%, #1e3a1a 100%);
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="60" r="1" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #2d5a27;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2rem;
+            border: 2px solid white;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #2d5a27;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #1a202c;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2d5a27 0%, #1e3a1a 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card.featured {
+            border-color: #2d5a27;
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(45, 90, 39, 0.2);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #2d5a27;
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1a202c;
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #64748b;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin: 2rem 0;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: white;
+        }
+
+        .contact .section-title {
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: white; /* White text for labels */
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(255,255,255,0.3); /* Lighter border */
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            color: white; /* White text for inputs */
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #2d5a27;
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.3);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255,255,255,0.6); /* Lighter placeholder text */
+        }
+
+        /* Footer */
+        footer {
+            background: #1a202c;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+        }
+
+        /* Interactive Elements */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/logo1.png" alt="ESGenius Logo" class="logo-icon" style="width:40px; height:40px; border-radius:8px; background:none; object-fit:contain;">
+
+                <span class="logo-text">ESGenius</span>
+            </div>
+           <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#features">Features</a></li>
+    <li><a href="index.html#pricing">Pricing</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="guidelines.html">Guidelines</a></li>
+    <li><a href="about.html">About</a></li>
+</ul>
+
+            <button class="cta-button" onclick="openAuthModal()">Get Started</button>
+        </nav>
+    </header>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAuthModal()">&times;</span>
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+            </div>
+            
+            <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="form-submit">Login to Your Account</button>
+                <div class="form-footer">
+                    <a href="#" onclick="showForgotPassword()">Forgot password?</a>
+                </div>
+            </form>
+
+            <form id="forgotPasswordForm" class="auth-form" onsubmit="handleForgotPassword(event)" style="display: none;">
+                <div class="form-group">
+                    <label for="forgotEmail">Email Address</label>
+                    <input type="email" id="forgotEmail" required placeholder="Enter your email">
+                </div>
+                <button type="submit" class="form-submit">Reset Password</button>
+                <div class="form-footer">
+                    Remember your password? <a href="#" onclick="switchAuthTab('login')">Login here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Contact Modal -->
+    <div class="modal" id="paymentContactModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePaymentContactModal()">&times;</span>
+            <h2 style="margin-bottom: 1.5rem; text-align: center;">Direct Payment Inquiry</h2>
+            <form id="paymentContactForm" onsubmit="handlePaymentContact(event)">
+                <div class="form-group">
+                    <label for="paymentName">Full Name</label>
+                    <input type="text" id="paymentName" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="paymentEmail">Email Address</label>
+                    <input type="email" id="paymentEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="paymentPhone">Phone Number</label>
+                    <input type="tel" id="paymentPhone" required placeholder="Enter your phone number">
+                </div>
+                <div class="form-group">
+                    <label for="paymentDesignation">Designation</label>
+                    <input type="text" id="paymentDesignation" required placeholder="Enter your designation (e.g., CFO, Sustainability Manager)">
+                </div>
+                <div class="form-group">
+                    <label for="paymentPlan">Selected Plan</label>
+                    <select id="paymentPlan" class="form-group input" style="padding: 1rem; width: 100%;">
+                        <option value="ESG Starter">ESG Starter (₹4,999/month)</option>
+                        <option value="ESG Professional">ESG Professional (₹17,999/month)</option>
+                        <option value="ESG Premium">ESG Premium (₹34,999/month)</option>
+                        <option value="ESG Enterprise">ESG Enterprise (₹54,999/month)</option>
+                        <option value="Custom Plan">Custom Plan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="paymentMessage">Payment Inquiry</label>
+                    <textarea id="paymentMessage" rows="4" placeholder="Tell us about your payment preferences or questions"></textarea>
+                </div>
+                <button type="submit" class="form-submit">Request Payment Details</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Streamline Your ESG Compliance Journey</h1>
+                <p>ESGenius provides comprehensive ESG compliance tools, automated reporting, and sustainability analytics to help your organization meet regulatory requirements and achieve sustainability goals.</p>
+               <div class="hero-buttons">
+  <button class="btn-primary" onclick="scrollToSection('contact')">Start ESG Assessment</button>
+  
+  <button class="btn-primary" onclick="window.location.href='http://localhost:3000/login'">
+    View ESG Dashboard
+  </button>
+</div>
+
+
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title fade-in">Comprehensive ESG Compliance Solutions</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in floating">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Environmental Tracking</h3>
+                    <p>Monitor carbon footprint, energy consumption, waste management, and environmental KPIs with real-time data collection and analysis.</p>
+                </div>
+                <div class="feature-card fade-in floating" style="animation-delay: 0.5s;">
+                    <div class="feature-icon">👥</div>
+                    <h3>Social Impact Management</h3>
+                    <p>Track employee satisfaction, diversity metrics, community engagement, and social responsibility initiatives across your organization.</p>
+                </div>
+                <div class="feature-card fade-in floating" style="animation-delay: 1s;">
+                    <div class="feature-icon">⚖️</div>
+                    <h3>Governance & Ethics</h3>
+                    <p>Ensure board diversity, ethical practices, compliance monitoring, and transparent governance structures with automated workflows.</p>
+                </div>
+                <div class="feature-card fade-in floating" style="animation-delay: 1.5s;">
+                    <div class="feature-icon">📋</div>
+                    <h3>Automated Reporting</h3>
+                    <p>Generate GRI, SASB, TCFD, and EU Taxonomy compliant reports automatically with customizable templates and data validation.</p>
+                </div>
+                <div class="feature-card fade-in floating" style="animation-delay: 2s;">
+                    <div class="feature-icon">📊</div>
+                    <h3>ESG Analytics Dashboard</h3>
+                    <p>Visualize ESG performance with interactive dashboards, trend analysis, and benchmarking against industry standards.</p>
+                </div>
+                <div class="feature-card fade-in floating" style="animation-delay: 2.5s;">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Goal Setting & Tracking</h3>
+                    <p>Set science-based targets, track progress toward sustainability goals, and receive actionable recommendations for improvement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title fade-in">ESG Compliance Plans</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card fade-in">
+                     <h3>ESG Starter</h3>
+                    <div class="price">₹4,999<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>Up to 50 employees</li>
+                        <li>Basic ESG data collection</li>
+                        <li>Standard reporting templates</li>
+                        <li>Email support</li>
+                        <li>Quarterly ESG reports</li>
+                        <li>Carbon footprint calculator</li>
+                    </ul>
+                    <button class="cta-button" onclick="openPaymentContactModal('starter')">Choose Plan
+</button>
+                </div>
+                
+                <div class="pricing-card featured fade-in pulse">
+                    <div class="pricing-badge">Most Popular</div>
+                       <h3>ESG Professional</h3>
+                    <div class="price">₹9,999<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>Up to 500 employees</li>
+                        <li>Advanced ESG analytics</li>
+                        <li>Custom reporting & dashboards</li>
+                        <li>Priority support</li>
+                        <li>Real-time monitoring</li>
+                        <li>GRI & SASB compliance</li>
+                        <li>Stakeholder portal</li>
+                        <li>Goal tracking & benchmarking</li>
+                    </ul>
+                    <button class="cta-button" onclick="openPaymentContactModal('professional')">Choose Plan</button>
+                </div>
+                
+                <div class="pricing-card fade-in">
+                    <h3>ESG Premium</h3>
+                    <div class="price">₹17,999<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>Up to 1,000 employees</li>
+                        <li>Advanced analytics + AI insights</li>
+                        <li>Custom branding on reports</li>
+                        <li>Dedicated account manager</li>
+                        <li>Multi-site management</li>
+                        <li>All compliance frameworks</li>
+                        <li>API access</li>
+                        <li>Quarterly strategy sessions</li>
+                    </ul>
+                    <button class="cta-button" onclick="openPaymentContactModal('premium')">Choose Plan</button>
+                </div>
+                
+                <div class="pricing-card fade-in">
+                     <h3>ESG Entreprice</h3>
+                    <div class="price">₹54,999<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>Unlimited employees</li>
+                        <li>Full ESG suite & AI insights</li>
+                        <li>White-label reporting</li>
+                        <li>24/7 dedicated support</li>
+                        <li>Multi-location management</li>
+                        <li>All compliance frameworks</li>
+                        <li>API access & integrations</li>
+                        <li>Custom ESG consultancy</li>
+                    </ul>
+                    <button class="cta-button" onclick="openPaymentContactModal('enterprise')">Choose Plan</button>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="color: #64748b;">Need a customized solution for your organization?</p>
+                <button class="cta-button" onclick="scrollToSection('contact')" style="margin-top: 1rem;">Request Custom Plan</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title fade-in">Start Your ESG Compliance Journey</h2>
+            <form class="contact-form fade-in" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" name="company" placeholder="Enter your company name">
+                </div>
+                <div class="form-group">
+                    <label for="message">ESG Compliance Needs</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Tell us about your ESG goals and compliance requirements"></textarea>
+                </div>
+                <button type="submit" class="cta-button" style="width: 100%; margin-top: 1rem;">Request ESG Assessment</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 ESGenius Technology Solutions. All rights reserved. | Innovating for a sustainable future.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Auth Modal Functions
+        function openAuthModal() {
+            document.getElementById('authModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function switchAuthTab(tab) {
+            // Hide all forms
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.style.display = 'none';
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.auth-tab').forEach(tabEl => {
+                tabEl.classList.remove('active');
+            });
+            
+            // Show selected form and activate tab
+            if (tab === 'login') {
+                document.getElementById('loginForm').style.display = 'block';
+                document.querySelectorAll('.auth-tab')[0].classList.add('active');
+            }
+        }
+
+        function showForgotPassword() {
+            // Hide all forms
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.style.display = 'none';
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.auth-tab').forEach(tabEl => {
+                tabEl.classList.remove('active');
+            });
+            
+            // Show forgot password form
+            document.getElementById('forgotPasswordForm').style.display = 'block';
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulate login
+            alert(`🔐 Login attempt with email: ${email}\nIn a real implementation, this would authenticate with your backend.`);
+            closeAuthModal();
+        }
+
+        function handleForgotPassword(event) {
+            event.preventDefault();
+            const email = document.getElementById('forgotEmail').value;
+            
+            // Simulate password reset
+            alert(`📧 Password reset link sent to ${email}\nIn a real implementation, this would send a reset email.`);
+            switchAuthTab('login');
+        }
+
+        // Payment Contact Functions
+        function openPaymentContactModal(plan) {
+            document.getElementById('paymentContactModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            // Set the selected plan if provided
+            if (plan) {
+                const planSelect = document.getElementById('paymentPlan');
+                const planName = {
+                    'starter': 'ESG Starter',
+                    'professional': 'ESG Professional',
+                    'premium': 'ESG Premium',
+                    'enterprise': 'ESG Enterprise'
+                }[plan];
+                
+                if (planName) {
+                    planSelect.value = planName;
+                }
+            }
+        }
+
+        function closePaymentContactModal() {
+            document.getElementById('paymentContactModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        async function handlePaymentContact(event) {
+    event.preventDefault();
+
+    const formData = {
+        name: document.getElementById('paymentName').value,
+        email: document.getElementById('paymentEmail').value,
+        phone: document.getElementById('paymentPhone').value,
+        designation: document.getElementById('paymentDesignation').value,
+        plan: document.getElementById('paymentPlan').value,
+        message: document.getElementById('paymentMessage').value
+    };
+
+    try {
+        const res = await fetch('http://localhost:3001/api/contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const result = await res.json();
+        if (res.ok) {
+            alert(`✅ ${result.message}`);
+            document.getElementById('paymentContactForm').reset();
+            closePaymentContactModal();
+        } else {
+            alert(`❌ ${result.message || 'Submission failed.'}`);
+        }
+    } catch (err) {
+        alert('❌ Failed to send request. Try again later.');
+        console.error(err);
+    }
+}
+
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Interactive functions
+        function playDemo() {
+            alert('🌍 ESG Dashboard Demo would launch here! View sample sustainability metrics, compliance tracking, and automated reporting features.');
+        }
+
+        async function submitForm(event) {
+    event.preventDefault();
+    const formData = new FormData(event.target);
+    const data = Object.fromEntries(formData);
+
+    try {
+        const res = await fetch('http://localhost:3001/api/contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+        if (res.ok) {
+            alert(`✅ ${result.message}`);
+            event.target.reset();
+        } else {
+            alert(`❌ ${result.message || 'Something went wrong.'}`);
+        }
+    } catch (err) {
+        alert('❌ Failed to send message. Please try again later.');
+        console.error(err);
+    }
+}
+
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('authModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAuthModal();
+            }
+        });
+
+        document.getElementById('paymentContactModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePaymentContactModal();
+            }
+        });
+
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

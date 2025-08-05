@@ -1,0 +1,14 @@
+{
+  "name": "esgenius-root",
+  "version": "1.0.0",
+  "description": "Run both frontend and backend using concurrently",
+  "scripts": {
+    "frontend": "live-server frontend",
+    "backend": "cd esgenius-backend && npm start",
+    "dev": "concurrently \"npm run frontend\" \"npm run backend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "live-server": "^1.2.2"
+  }
+}

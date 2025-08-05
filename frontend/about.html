@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About | ESGenius</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Inter:400,600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+        }
+        nav.container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: contain;
+            background: none;
+            display: block;
+        }
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #2d5a27;
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links li {
+            position: relative;
+        }
+        .nav-links a {
+            color: #2d5a27;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        .cta-button {
+            background: linear-gradient(90deg, #2d5a27 60%, #a3e635 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.6rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 2px 8px rgba(44, 130, 67, 0.08);
+        }
+        .cta-button:hover {
+            background: linear-gradient(90deg, #25641c 60%, #a3e635 100%);
+        }
+        main {
+            max-width: 800px;
+            margin: 3rem auto 2rem auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            padding: 2.5rem 2rem;
+        }
+        h1, h2 {
+            color: #2d5a27;
+            font-weight: 700;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        p {
+            color: #333;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            text-align: center;
+        }
+        footer {
+            background: #f1f5f9;
+            color: #64748b;
+            text-align: center;
+            padding: 1.2rem 0;
+            font-size: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        @media (max-width: 700px) {
+            nav.container, main { padding: 1rem; }
+            main { margin: 1.5rem 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/logo1.png" alt="ESGenius Logo" class="logo-icon">
+                <span class="logo-text">ESGenius</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Features</a></li>
+                <li><a href="index.html#pricing">Pricing</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="guidelines.html" target="_blank">Guidelines</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <a href="index.html" class="cta-button">Back Home</a>
+        </nav>
+    </header>
+    <main>
+        <h1>About ESGenius</h1>
+        <p>
+            ESGenius is dedicated to empowering organizations on their sustainability journey.<br>
+            Our platform provides comprehensive ESG compliance tools, automated reporting, and actionable analytics to help you meet regulatory requirements and achieve your sustainability goals.<br>
+            We believe in transparency, innovation, and making ESG management accessible for all businesses.
+        </p>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 ESGenius Technology Solutions. All rights reserved. | Innovating for a sustainable future.</p>
+            <p>
+                <a href="https://www.linkedin.com/in/salman-khan-86327829?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+                    <img src="assets/logo.png" alt="LinkedIn" style="height: 28px; vertical-align: middle;">
+                </a>
+                <br>
+                <a href="https://www.esgenius.com" target="_blank" style="color: #2d5a27; text-decoration: none; font-weight: 600;">
+                    www.esgenius.com
+                </a>
+            </p>
+        </div>
+    </footer>
+    <script>
+        function openAuthModal() {
+            // Optional: implement modal logic if needed
+        }
+    </script>
+</body>
+</html>
