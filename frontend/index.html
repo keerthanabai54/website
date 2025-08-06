@@ -640,13 +640,13 @@
     <header>
         <nav class="container">
             <div class="logo">
-                <img src="assest/logo1.png" alt="ESGenius Logo" class="logo-icon" style="width:40px; height:40px; border-radius:8px; background:none; object-fit:contain;">
+                <img src="assets/logo1.png" alt="ESGenius Logo" class="logo-icon" style="width:40px; height:40px; border-radius:8px; background:none; object-fit:contain;">
                 <span class="logo-text">ESGenius</span>
             </div>
             <ul class="nav-links">
-                <li><a href="home.html#features" style="color: #2d5a27; font-weight: 500;">Features</a></li>
-                <li><a href="home.html#pricing" style="color: #2d5a27; font-weight: 500;">Pricing</a></li>
-                <li><a href="home.html#contact" style="color: #2d5a27; font-weight: 500;">Contact</a></li>
+                <li><a href="index.html#features" style="color: #2d5a27; font-weight: 500;">Features</a></li>
+                <li><a href="index.html#pricing" style="color: #2d5a27; font-weight: 500;">Pricing</a></li>
+                <li><a href="index.html#contact" style="color: #2d5a27; font-weight: 500;">Contact</a></li>
                 <li class="dropdown" style="position: relative;">
                     <a href="guidelines.html" target="_blank" style="color: #2d5a27; font-weight: 500;">Guidelines</a>
                     <ul style="position: absolute; left: 0; top: 2.5rem; background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); padding: 0.75rem 1.5rem; display: none; min-width: 180px; z-index: 10;">
@@ -892,7 +892,7 @@
             <p>&copy; 2025 ESGenius Technology Solutions. All rights reserved. | Innovating for a sustainable future.</p>
             <p>
                 <a href="https://www.linkedin.com/company/108104246/admin/feed/following/" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
-                    <img src="assest/logo.png" alt="LinkedIn" style="height: 28px; vertical-align: middle;">
+                    <img src="assets/logo.png" alt="LinkedIn" style="height: 28px; vertical-align: middle;">
                 </a>
                 <br>
                 <a href="https://www.esgenius.com" target="_blank" style="color: #2d5a27; text-decoration: none; font-weight: 600;">
@@ -992,26 +992,41 @@
             document.body.style.overflow = 'auto';
         }
 
-        function handlePaymentContact(event) {
-            event.preventDefault();
-            
-            const formData = {
-                name: document.getElementById('paymentName').value,
-                email: document.getElementById('paymentEmail').value,
-                phone: document.getElementById('paymentPhone').value,
-                designation: document.getElementById('paymentDesignation').value,
-                plan: document.getElementById('paymentPlan').value,
-                message: document.getElementById('paymentMessage').value
-            };
-            
-            // Here you would typically send this data to your backend
-            // For demo purposes, we'll show a confirmation
-            alert(`Thank you ${formData.name} (${formData.designation})! Your payment inquiry for ${formData.plan} has been received.\n\nOur finance team will contact you at ${formData.email} or ${formData.phone} within 24 hours with payment instructions.`);
-            
-            // Reset form and close modal
+        async function handlePaymentContact(event) {
+    event.preventDefault();
+
+    const formData = {
+        name: document.getElementById('paymentName').value,
+        email: document.getElementById('paymentEmail').value,
+        phone: document.getElementById('paymentPhone').value,
+        designation: document.getElementById('paymentDesignation').value,
+        plan: document.getElementById('paymentPlan').value,
+        message: document.getElementById('paymentMessage').value
+    };
+
+    try {
+        const res = await fetch('http://localhost:3001/api/contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const result = await res.json();
+        if (res.ok) {
+            alert(`✅ ${result.message}`);
             document.getElementById('paymentContactForm').reset();
             closePaymentContactModal();
+        } else {
+            alert(`❌ ${result.message || 'Submission failed.'}`);
         }
+    } catch (err) {
+        alert('❌ Failed to send request. Try again later.');
+        console.error(err);
+    }
+}
+
 
         // Smooth scrolling
         function scrollToSection(sectionId) {
@@ -1025,15 +1040,33 @@
             alert('🌍 ESG Dashboard Demo would launch here! View sample sustainability metrics, compliance tracking, and automated reporting features.');
         }
 
-        function submitForm(event) {
-            event.preventDefault();
-            const formData = new FormData(event.target);
-            const data = Object.fromEntries(formData);
-            
-            // Simulate form submission
-            alert(`✅ Thank you ${data.name}! Your ESG assessment request has been submitted. Our sustainability experts will contact you at ${data.email} within 24 hours to discuss your compliance needs.`);
+       async function submitForm(event) {
+    event.preventDefault();
+    const formData = new FormData(event.target);
+    const data = Object.fromEntries(formData);
+
+    try {
+        const res = await fetch('http://localhost:3001/api/contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+        if (res.ok) {
+            alert(`✅ ${result.message}`);
             event.target.reset();
+        } else {
+            alert(`❌ ${result.message || 'Something went wrong.'}`);
         }
+    } catch (err) {
+        alert('❌ Failed to send message. Please try again later.');
+        console.error(err);
+    }
+}
+
 
         // Intersection Observer for animations
         const observerOptions = {
