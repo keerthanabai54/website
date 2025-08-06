@@ -653,7 +653,11 @@
     <li><a href="about.html">About</a></li>
 </ul>
 
+<<<<<<< HEAD
     
+=======
+           
+>>>>>>> 1db3f5d (Update API endpoints to use Render backend URL)
         </nav>
     </header>
 
@@ -1003,7 +1007,8 @@
     };
 
     try {
-        const res = await fetch('http://localhost:3001/api/contact', {
+        const res = await fetch("https://esg-2xpt.onrender.com/api/contact", ...)
+, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -1044,7 +1049,8 @@
     const data = Object.fromEntries(formData);
 
     try {
-        const res = await fetch('http://localhost:3001/api/contact', {
+        const res = await fetch("https://esg-2xpt.onrender.com/api/contact", ...)
+, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
