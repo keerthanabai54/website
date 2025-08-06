@@ -640,20 +640,21 @@
     <header>
         <nav class="container">
             <div class="logo">
-                <img src="assets/logo1.png" alt="ESGenius Logo" class="logo-icon" style="width:40px; height:40px; border-radius:8px; background:none; object-fit:contain;">
-
+                <img src="assest/logo1.png" alt="ESGenius Logo" class="logo-icon" style="width:40px; height:40px; border-radius:8px; background:none; object-fit:contain;">
                 <span class="logo-text">ESGenius</span>
             </div>
-           <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="index.html#features">Features</a></li>
-    <li><a href="index.html#pricing">Pricing</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
-    <li><a href="guidelines.html">Guidelines</a></li>
-    <li><a href="about.html">About</a></li>
-</ul>
-
-
+            <ul class="nav-links">
+                <li><a href="home.html#features" style="color: #2d5a27; font-weight: 500;">Features</a></li>
+                <li><a href="home.html#pricing" style="color: #2d5a27; font-weight: 500;">Pricing</a></li>
+                <li><a href="home.html#contact" style="color: #2d5a27; font-weight: 500;">Contact</a></li>
+                <li class="dropdown" style="position: relative;">
+                    <a href="guidelines.html" target="_blank" style="color: #2d5a27; font-weight: 500;">Guidelines</a>
+                    <ul style="position: absolute; left: 0; top: 2.5rem; background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); padding: 0.75rem 1.5rem; display: none; min-width: 180px; z-index: 10;">
+                    </ul>
+                </li>
+                <li><a href="about.html" style="color: #2d5a27; font-weight: 500;">About</a></li>
+            </ul>
+            <a href="#" class="cta-button" onclick="openAuthModal()">Login</a>
         </nav>
     </header>
 
@@ -697,7 +698,7 @@
     <div class="modal" id="paymentContactModal">
         <div class="modal-content">
             <span class="close-modal" onclick="closePaymentContactModal()">&times;</span>
-            <h2 style="margin-bottom: 1.5rem; text-align: center;">Direct Payment Inquiry</h2>
+            <h2 style="margin-bottom: 1.5rem; text-align: center;"> Payment Details </h2>
             <form id="paymentContactForm" onsubmit="handlePaymentContact(event)">
                 <div class="form-group">
                     <label for="paymentName">Full Name</label>
@@ -729,7 +730,7 @@
                     <label for="paymentMessage">Payment Inquiry</label>
                     <textarea id="paymentMessage" rows="4" placeholder="Tell us about your payment preferences or questions"></textarea>
                 </div>
-                <button type="submit" class="form-submit">Request Payment Details</button>
+                <button type="submit" class="form-submit">Submit</button>
             </form>
         </div>
     </div>
@@ -739,17 +740,9 @@
             <div class="hero-content">
                 <h1>Streamline Your ESG Compliance Journey</h1>
                 <p>ESGenius provides comprehensive ESG compliance tools, automated reporting, and sustainability analytics to help your organization meet regulatory requirements and achieve sustainability goals.</p>
-               <div class="hero-buttons">
-  <button class="btn-primary" onclick="scrollToSection('contact')">Start ESG Assessment</button>
-  
-  <button class="btn-primary" onclick="window.location.href='http://localhost:3000/login'">
-    View ESG Dashboard
-  </button>
-</div>
-
-
-
-
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToSection('contact')">Start ESG Assessment</button>
+                    <button class="btn-secondary" onclick="playDemo()">View ESG Dashboard</button>
                 </div>
             </div>
         </div>
@@ -897,6 +890,15 @@
     <footer>
         <div class="container">
             <p>&copy; 2025 ESGenius Technology Solutions. All rights reserved. | Innovating for a sustainable future.</p>
+            <p>
+                <a href="https://www.linkedin.com/company/108104246/admin/feed/following/" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+                    <img src="assest/logo.png" alt="LinkedIn" style="height: 28px; vertical-align: middle;">
+                </a>
+                <br>
+                <a href="https://www.esgenius.com" target="_blank" style="color: #2d5a27; text-decoration: none; font-weight: 600;">
+                    www.esgenius.com
+                </a>
+            </p>
         </div>
     </footer>
 
@@ -990,42 +992,26 @@
             document.body.style.overflow = 'auto';
         }
 
-        async function handlePaymentContact(event) {
-    event.preventDefault();
-
-    const formData = {
-        name: document.getElementById('paymentName').value,
-        email: document.getElementById('paymentEmail').value,
-        phone: document.getElementById('paymentPhone').value,
-        designation: document.getElementById('paymentDesignation').value,
-        plan: document.getElementById('paymentPlan').value,
-        message: document.getElementById('paymentMessage').value
-    };
-
-    try {
-        const res = await fetch("https://esg-2xpt.onrender.com/api/contact", ...)
-, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(formData)
-        });
-
-        const result = await res.json();
-        if (res.ok) {
-            alert(`✅ ${result.message}`);
+        function handlePaymentContact(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('paymentName').value,
+                email: document.getElementById('paymentEmail').value,
+                phone: document.getElementById('paymentPhone').value,
+                designation: document.getElementById('paymentDesignation').value,
+                plan: document.getElementById('paymentPlan').value,
+                message: document.getElementById('paymentMessage').value
+            };
+            
+            // Here you would typically send this data to your backend
+            // For demo purposes, we'll show a confirmation
+            alert(`Thank you ${formData.name} (${formData.designation})! Your payment inquiry for ${formData.plan} has been received.\n\nOur finance team will contact you at ${formData.email} or ${formData.phone} within 24 hours with payment instructions.`);
+            
+            // Reset form and close modal
             document.getElementById('paymentContactForm').reset();
             closePaymentContactModal();
-        } else {
-            alert(`❌ ${result.message || 'Submission failed.'}`);
         }
-    } catch (err) {
-        alert('❌ Failed to send request. Try again later.');
-        console.error(err);
-    }
-}
-
 
         // Smooth scrolling
         function scrollToSection(sectionId) {
@@ -1039,34 +1025,15 @@
             alert('🌍 ESG Dashboard Demo would launch here! View sample sustainability metrics, compliance tracking, and automated reporting features.');
         }
 
-        async function submitForm(event) {
-    event.preventDefault();
-    const formData = new FormData(event.target);
-    const data = Object.fromEntries(formData);
-
-    try {
-        const res = await fetch("https://esg-2xpt.onrender.com/api/contact", ...)
-, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(data)
-        });
-
-        const result = await res.json();
-        if (res.ok) {
-            alert(`✅ ${result.message}`);
+        function submitForm(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Simulate form submission
+            alert(`✅ Thank you ${data.name}! Your ESG assessment request has been submitted. Our sustainability experts will contact you at ${data.email} within 24 hours to discuss your compliance needs.`);
             event.target.reset();
-        } else {
-            alert(`❌ ${result.message || 'Something went wrong.'}`);
         }
-    } catch (err) {
-        alert('❌ Failed to send message. Please try again later.');
-        console.error(err);
-    }
-}
-
 
         // Intersection Observer for animations
         const observerOptions = {
@@ -1118,6 +1085,16 @@
                 document.body.style.transition = 'opacity 0.5s ease';
                 document.body.style.opacity = '1';
             }, 100);
+        });
+
+        // Dropdown hover for Guidelines
+        document.querySelectorAll('.nav-links .dropdown').forEach(function(drop){
+            drop.addEventListener('mouseenter', function(){
+                this.querySelector('ul').style.display = 'block';
+            });
+            drop.addEventListener('mouseleave', function(){
+                this.querySelector('ul').style.display = 'none';
+            });
         });
     </script>
 </body>
