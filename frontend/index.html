@@ -125,6 +125,20 @@
             box-shadow: 0 10px 30px rgba(45, 90, 39, 0.3);
         }
 
+        /* Small Contact link placed beside Login */
+        .nav-contact {
+            display: inline-block;
+            margin-right: 0.75rem;
+            padding: 0.55rem 0.9rem;
+            border-radius: 50px;
+            border: 1px solid #2d5a27;
+            color: #2d5a27;
+            text-decoration: none;
+            font-weight: 600;
+            background: transparent;
+        }
+        .nav-contact:hover { background: rgba(45,90,39,0.06); }
+
         /* Modal Styles */
         .modal {
             display: none;
@@ -409,6 +423,11 @@
             font-size: 1.5rem;
             color: white;
         }
+        .feature-icon img {
+            width: 36px;
+            height: 36px;
+            display: block;
+        }
 
         .feature-card h3 {
             font-size: 1.3rem;
@@ -520,6 +539,36 @@
             max-width: 600px;
             margin: 0 auto;
         }
+
+        /* Contact grid: form + company info */
+        .contact .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .contact .contact-info {
+            background: rgba(255,255,255,0.03);
+            padding: 1.4rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .contact .contact-info h3 {
+            margin-bottom: 0.5rem;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .contact .contact-info p, .contact .contact-info a {
+            color: #d1d5db;
+            margin: 0.35rem 0;
+            font-size: 0.98rem;
+            text-decoration: none;
+        }
+
+        .contact .contact-info a:hover { text-decoration: underline; }
 
         .contact-form .form-group {
             margin-bottom: 1.5rem;
@@ -644,17 +693,24 @@
                 <span class="logo-text">ESGenius</span>
             </div>
             <ul class="nav-links">
+                <li><a href="index.html" style="color: #2d5a27; font-weight: 500;">Home</a></li>
+                <li><a href="about.html" style="color: #2d5a27; font-weight: 500;">About Us</a></li>
                 <li><a href="index.html#features" style="color: #2d5a27; font-weight: 500;">Features</a></li>
-                <li><a href="index.html#pricing" style="color: #2d5a27; font-weight: 500;">Pricing</a></li>
-                <li><a href="index.html#contact" style="color: #2d5a27; font-weight: 500;">Contact</a></li>
+                <li><a href="solutions.html" style="color: #2d5a27; font-weight: 500;">Solutions</a></li>
                 <li class="dropdown" style="position: relative;">
-                    <a href="guidelines.html" target="_blank" style="color: #2d5a27; font-weight: 500;">Guidelines</a>
-                    <ul style="position: absolute; left: 0; top: 2.5rem; background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); padding: 0.75rem 1.5rem; display: none; min-width: 180px; z-index: 10;">
+                    <a href="#" style="color: #2d5a27; font-weight: 500;">Industries</a>
+                    <ul style="position: absolute; left: 0; top: 2.5rem; background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); padding: 0.5rem 0.75rem; display: none; min-width: 200px; z-index: 10;">
+                        <li style="list-style:none; margin:0.25rem 0;"><a href="index.html#manufacturing" style="color:#2d5a27; text-decoration:none;">Manufacturing</a></li>
+                        <li style="list-style:none; margin:0.25rem 0;"><a href="index.html#it" style="color:#2d5a27; text-decoration:none;">IT</a></li>
+                        <li style="list-style:none; margin:0.25rem 0;"><a href="index.html#bfsi" style="color:#2d5a27; text-decoration:none;">BFSI</a></li>
                     </ul>
                 </li>
-                <li><a href="about.html" style="color: #2d5a27; font-weight: 500;">About</a></li>
+                <li><a href="index.html#technology" style="color: #2d5a27; font-weight: 500;">Technology</a></li>
             </ul>
-            <a href="#" class="cta-button" onclick="openAuthModal()">Login</a>
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <a class="nav-contact" href="#contact">Contact</a>
+                    <a href="#" class="cta-button" onclick="openAuthModal()">Login</a>
+                </div>
         </nav>
     </header>
 
@@ -753,111 +809,101 @@
             <h2 class="section-title fade-in">Comprehensive ESG Compliance Solutions</h2>
             <div class="features-grid">
                 <div class="feature-card fade-in floating">
-                    <div class="feature-icon">🌍</div>
+                    <div class="feature-icon"><img src="assets/env.svg" alt="Environmental icon"></div>
                     <h3>Environmental Tracking</h3>
                     <p>Monitor carbon footprint, energy consumption, waste management, and environmental KPIs with real-time data collection and analysis.</p>
+                    <div class="more-info" style="display:none; margin-top:0.8rem; color:#475569;">
+                        <p style="margin:0">Detailed environmental tracking includes scope 1/2/3 emissions mapping, site-level energy monitoring, IoT integrations for meters and sensors, customizable baselines, and trend reporting for audits.</p>
+                    </div>
+                    <div class="card-actions" style="margin-top:1rem;"><a class="view-more" href="features/environmental-tracking.html" style="background:#2d5a27;color:#fff;border:none;padding:0.5rem 0.9rem;border-radius:8px;display:inline-block;text-decoration:none;cursor:pointer;font-weight:600;">View more</a></div>
                 </div>
                 <div class="feature-card fade-in floating" style="animation-delay: 0.5s;">
-                    <div class="feature-icon">👥</div>
+                    <div class="feature-icon"><img src="assets/social.svg" alt="Social icon"></div>
                     <h3>Social Impact Management</h3>
                     <p>Track employee satisfaction, diversity metrics, community engagement, and social responsibility initiatives across your organization.</p>
+                    <div class="more-info" style="display:none; margin-top:0.8rem; color:#475569;">
+                        <p style="margin:0">Includes employee pulse surveys, D&amp;I dashboards, training &amp; incident tracking, community program records, and stakeholder engagement logs for transparent reporting.</p>
+                    </div>
+                    <div class="card-actions" style="margin-top:1rem;"><a class="view-more" href="features/social-impact-management.html" style="background:#2d5a27;color:#fff;border:none;padding:0.5rem 0.9rem;border-radius:8px;display:inline-block;text-decoration:none;cursor:pointer;font-weight:600;">View more</a></div>
                 </div>
                 <div class="feature-card fade-in floating" style="animation-delay: 1s;">
-                    <div class="feature-icon">⚖️</div>
+                    <div class="feature-icon"><img src="assets/gov.svg" alt="Governance icon"></div>
                     <h3>Governance & Ethics</h3>
                     <p>Ensure board diversity, ethical practices, compliance monitoring, and transparent governance structures with automated workflows.</p>
+                    <div class="more-info" style="display:none; margin-top:0.8rem; color:#475569;">
+                        <p style="margin:0">Policy libraries, board controls, approvals log, whistleblower workflows, and conflict-of-interest tracking with auditable records and alerts for non-compliance.</p>
+                    </div>
+                    <div class="card-actions" style="margin-top:1rem;"><a class="view-more" href="features/governance-ethics.html" style="background:#2d5a27;color:#fff;border:none;padding:0.5rem 0.9rem;border-radius:8px;display:inline-block;text-decoration:none;cursor:pointer;font-weight:600;">View more</a></div>
                 </div>
                 <div class="feature-card fade-in floating" style="animation-delay: 1.5s;">
-                    <div class="feature-icon">📋</div>
+                    <div class="feature-icon"><img src="assets/report.svg" alt="Reporting icon"></div>
                     <h3>Automated Reporting</h3>
                     <p>Generate GRI, SASB, TCFD, and EU Taxonomy compliant reports automatically with customizable templates and data validation.</p>
+                    <div class="more-info" style="display:none; margin-top:0.8rem; color:#475569;">
+                        <p style="margin:0">Mapping to reporting frameworks, validation rules, versioned disclosures, export to PDF/Excel, and pre-built templates for investor and regulatory submissions.</p>
+                    </div>
+                    <div class="card-actions" style="margin-top:1rem;"><a class="view-more" href="features/automated-reporting.html" style="background:#2d5a27;color:#fff;border:none;padding:0.5rem 0.9rem;border-radius:8px;display:inline-block;text-decoration:none;cursor:pointer;font-weight:600;">View more</a></div>
                 </div>
                 <div class="feature-card fade-in floating" style="animation-delay: 2s;">
-                    <div class="feature-icon">📊</div>
+                    <div class="feature-icon"><img src="assets/analytics.svg" alt="Analytics icon"></div>
                     <h3>ESG Analytics Dashboard</h3>
                     <p>Visualize ESG performance with interactive dashboards, trend analysis, and benchmarking against industry standards.</p>
+                    <div class="more-info" style="display:none; margin-top:0.8rem; color:#475569;">
+                        <p style="margin:0">Customizable widgets, benchmarking modules, KPI alerts, drill-downs by site/facility, and exportable charts for board reporting and investor reviews.</p>
+                    </div>
+                    <div class="card-actions" style="margin-top:1rem;"><a class="view-more" href="features/esg-analytics-dashboard.html" style="background:#2d5a27;color:#fff;border:none;padding:0.5rem 0.9rem;border-radius:8px;display:inline-block;text-decoration:none;cursor:pointer;font-weight:600;">View more</a></div>
                 </div>
                 <div class="feature-card fade-in floating" style="animation-delay: 2.5s;">
-                    <div class="feature-icon">🎯</div>
+                    <div class="feature-icon"><img src="assets/goals.svg" alt="Goals icon"></div>
                     <h3>Goal Setting & Tracking</h3>
                     <p>Set science-based targets, track progress toward sustainability goals, and receive actionable recommendations for improvement.</p>
+                    <div class="more-info" style="display:none; margin-top:0.8rem; color:#475569;">
+                        <p style="margin:0">Target-setting workflows, owner assignments, action logs, automated reminders, and progress dashboards aligned with science-based targets and organizational goals.</p>
+                    </div>
+                    <div class="card-actions" style="margin-top:1rem;"><a class="view-more" href="features/goal-setting-tracking.html" style="background:#2d5a27;color:#fff;border:none;padding:0.5rem 0.9rem;border-radius:8px;display:inline-block;text-decoration:none;cursor:pointer;font-weight:600;">View more</a></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="pricing" class="pricing">
+    <!-- Pricing section removed: ESG Compliance Plans -->
+
+    <section id="technology" class="technology">
         <div class="container">
-            <h2 class="section-title fade-in">ESG Compliance Plans</h2>
-            <div class="pricing-grid">
-                <div class="pricing-card fade-in">
-                     <h3>ESG Starter</h3>
-                    <div class="price">₹4,999<span>/month</span></div>
-                    <ul class="features-list">
-                        <li>Up to 50 employees</li>
-                        <li>Basic ESG data collection</li>
-                        <li>Standard reporting templates</li>
-                        <li>Email support</li>
-                        <li>Quarterly ESG reports</li>
-                        <li>Carbon footprint calculator</li>
-                    </ul>
-                    <button class="cta-button" onclick="openPaymentContactModal('starter')">Choose Plan
-</button>
-                </div>
-                
-                <div class="pricing-card featured fade-in pulse">
-                    <div class="pricing-badge">Most Popular</div>
-                       <h3>ESG Professional</h3>
-                    <div class="price">₹9,999<span>/month</span></div>
-                    <ul class="features-list">
-                        <li>Up to 500 employees</li>
-                        <li>Advanced ESG analytics</li>
-                        <li>Custom reporting & dashboards</li>
-                        <li>Priority support</li>
-                        <li>Real-time monitoring</li>
-                        <li>GRI & SASB compliance</li>
-                        <li>Stakeholder portal</li>
-                        <li>Goal tracking & benchmarking</li>
-                    </ul>
-                    <button class="cta-button" onclick="openPaymentContactModal('professional')">Choose Plan</button>
-                </div>
-                
-                <div class="pricing-card fade-in">
-                    <h3>ESG Premium</h3>
-                    <div class="price">₹17,999<span>/month</span></div>
-                    <ul class="features-list">
-                        <li>Up to 1,000 employees</li>
-                        <li>Advanced analytics + AI insights</li>
-                        <li>Custom branding on reports</li>
-                        <li>Dedicated account manager</li>
-                        <li>Multi-site management</li>
-                        <li>All compliance frameworks</li>
-                        <li>API access</li>
-                        <li>Quarterly strategy sessions</li>
-                    </ul>
-                    <button class="cta-button" onclick="openPaymentContactModal('premium')">Choose Plan</button>
-                </div>
-                
-                <div class="pricing-card fade-in">
-                     <h3>ESG Entreprice</h3>
-                    <div class="price">₹54,999<span>/month</span></div>
-                    <ul class="features-list">
-                        <li>Unlimited employees</li>
-                        <li>Full ESG suite & AI insights</li>
-                        <li>White-label reporting</li>
-                        <li>24/7 dedicated support</li>
-                        <li>Multi-location management</li>
-                        <li>All compliance frameworks</li>
-                        <li>API access & integrations</li>
-                        <li>Custom ESG consultancy</li>
-                    </ul>
-                    <button class="cta-button" onclick="openPaymentContactModal('enterprise')">Choose Plan</button>
-                </div>
-            </div>
-            
-            <div style="text-align: center; margin-top: 3rem;">
-                <p style="color: #64748b;">Need a customized solution for your organization?</p>
-                <button class="cta-button" onclick="scrollToSection('contact')" style="margin-top: 1rem;">Request Custom Plan</button>
+            <h2 class="section-title fade-in">Technology</h2>
+            <p class="fade-in">E-S-Genius combines advanced technologies to deliver smart, seamless sustainability management:</p>
+
+            <div class="tech-table fade-in" style="margin-top:1rem;">
+                <table style="width:100%; border-collapse:collapse;">
+                    <thead>
+                        <tr>
+                            <th style="text-align:left; padding:0.5rem; border-bottom:1px solid #e6eef0;">Technology</th>
+                            <th style="text-align:left; padding:0.5rem; border-bottom:1px solid #e6eef0;">Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding:0.5rem; vertical-align:top;">AI &amp; Data Analytics</td>
+                            <td style="padding:0.5rem;">ESG performance scoring, risk prediction, data intelligence</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.5rem; vertical-align:top;">IoT Sensors Integration</td>
+                            <td style="padding:0.5rem;">Real-time energy, emissions, water &amp; waste tracking</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.5rem; vertical-align:top;">Blockchain (Optional)</td>
+                            <td style="padding:0.5rem;">Immutable ESG &amp; Carbon reporting verification</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.5rem; vertical-align:top;">Automation &amp; Workflows</td>
+                            <td style="padding:0.5rem;">Policy adherence, reminders, reporting &amp; documentation</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.5rem; vertical-align:top;">Cloud Security</td>
+                            <td style="padding:0.5rem;">Enterprise-grade data protection &amp; compliance</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>
@@ -865,25 +911,37 @@
     <section id="contact" class="contact">
         <div class="container">
             <h2 class="section-title fade-in">Start Your ESG Compliance Journey</h2>
-            <form class="contact-form fade-in" onsubmit="submitForm(event)">
-                <div class="form-group">
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name" required placeholder="Enter your name">
-                </div>
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" required placeholder="Enter your email">
-                </div>
-                <div class="form-group">
-                    <label for="company">Company Name</label>
-                    <input type="text" id="company" name="company" placeholder="Enter your company name">
-                </div>
-                <div class="form-group">
-                    <label for="message">ESG Compliance Needs</label>
-                    <textarea id="message" name="message" rows="4" placeholder="Tell us about your ESG goals and compliance requirements"></textarea>
-                </div>
-                <button type="submit" class="cta-button" style="width: 100%; margin-top: 1rem;">Request ESG Assessment</button>
-            </form>
+            <div class="contact-grid">
+                <form class="contact-form fade-in" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company Name</label>
+                        <input type="text" id="company" name="company" placeholder="Enter your company name">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">ESG Compliance Needs</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Tell us about your ESG goals and compliance requirements"></textarea>
+                    </div>
+                    <button type="submit" class="cta-button" style="width: 100%; margin-top: 1rem;">Request ESG Assessment</button>
+                </form>
+
+                <aside class="contact-info fade-in">
+                    <h3>Contact ESGenius</h3>
+                    <p><strong>Head Office</strong></p>
+                    <p>ESGenius Technology Solutions<br>Sri Balaji Krupa Layout, RK Hegde Nagar<br>Bengaluru, Karnataka 560064, India</p>
+                    <p><strong>Phone:</strong> <a href="tel:+911234567890">+91 12345 67890</a></p>
+                    <p><strong>Email:</strong> <a href="mailto:info@esgenius.com">info@esgenius.com</a></p>
+                    <p><strong>Office Hours:</strong> Mon–Fri, 9:00 AM – 6:00 PM</p>
+                    <p style="margin-top:0.6rem;"><a href="https://maps.google.com/?q=Sri+Balaji+Krupa+Layout+RK+Hegde+Nagar+Bengaluru+560064" target="_blank">View on map</a></p>
+                </aside>
+            </div>
         </div>
     </section>
 
@@ -1129,6 +1187,22 @@
                 this.querySelector('ul').style.display = 'none';
             });
         });
+    </script>
+    <script>
+        // Simple toggle for feature card details. Non-invasive, client-side only.
+        function toggleDetails(btn) {
+            try {
+                var card = btn.closest('.feature-card');
+                if (!card) return;
+                var info = card.querySelector('.more-info');
+                if (!info) return;
+                var isHidden = info.style.display === 'none' || getComputedStyle(info).display === 'none';
+                info.style.display = isHidden ? 'block' : 'none';
+                btn.textContent = isHidden ? 'View less' : 'View more';
+            } catch (e) {
+                console.error('toggleDetails error:', e);
+            }
+        }
     </script>
 </body>
 </html>
