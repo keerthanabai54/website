@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Run both frontend and backend using concurrently",
   "scripts": {
-    "frontend": "live-server frontend",
+    "frontend": "live-server frontend --port=3000",
     "backend": "cd esgenius-backend && npm start",
     "dev": "concurrently \"npm run frontend\" \"npm run backend\""
   },
