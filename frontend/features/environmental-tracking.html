@@ -5,41 +5,411 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Environmental Tracking — ESGenius</title>
     <style>
-        body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;color:#111;background:#f8fafc}
-        .container{max-width:1000px;margin:40px auto;padding:0 20px}
-        header{background:white;padding:18px 0;box-shadow:0 2px 6px rgba(0,0,0,0.04)}
-        .logo{font-weight:800;color:#2d5a27;display:flex;align-items:center;gap:10px}
-        nav{display:flex;justify-content:space-between;align-items:center}
-        .content{background:white;border-radius:12px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,0.06)}
-        h1{font-size:1.8rem;color:#0f172a;margin-bottom:0.5rem}
-        p{color:#475569;line-height:1.7}
-        .back{display:inline-block;margin-bottom:1rem;color:#2d5a27;text-decoration:none;font-weight:600}
-        footer{margin-top:40px;text-align:center;color:#94a3b8}
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0d4f3c 0%, #1a5f4a 100%);
+            color: white;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            background: white;
+            padding: 16px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0d4f3c;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #0d4f3c;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .contact-btn {
+            background: #22c55e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .pricing-btn {
+            background: #16a34a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Main Hero Section */
+        .hero-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: white;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .btn-primary {
+            background: #22c55e;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary {
+            background: #16a34a;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary:hover {
+            background: #15803d;
+            transform: translateY(-2px);
+        }
+        
+        /* Product Showcase */
+        .product-showcase {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .product-device {
+            width: 450px;
+            height: 320px;
+            background: linear-gradient(135deg, #1f2937, #374151);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        
+        .product-device::before {
+            content: '🌱';
+            font-size: 5rem;
+        }
+        
+        /* Notification Badges */
+        .notification {
+            position: absolute;
+            background: white;
+            border-radius: 12px;
+            padding: 14px 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 280px;
+        }
+        
+        .notification-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 2px;
+        }
+        
+        .notification-time {
+            font-size: 13px;
+            color: #6b7280;
+        }
+        
+        .notification:nth-child(1) {
+            top: 30px;
+            right: -60px;
+        }
+        
+        .notification:nth-child(2) {
+            top: 140px;
+            right: -90px;
+        }
+        
+        .notification:nth-child(3) {
+            top: 250px;
+            right: -70px;
+        }
+        
+        .notification:nth-child(1) .notification-icon {
+            background: #22c55e;
+        }
+        
+        .notification:nth-child(2) .notification-icon {
+            background: #3b82f6;
+        }
+        
+        .notification:nth-child(3) .notification-icon {
+            background: #f59e0b;
+        }
+        
+        /* Features Section */
+        .features-section {
+            background: white;
+            padding: 100px 0;
+        }
+        
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .features-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1f2937;
+            text-align: center;
+            margin-bottom: 80px;
+            line-height: 1.2;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 1px solid #f1f5f9;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card p {
+            color: #6b7280;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .notification {
+                position: relative;
+                margin: 20px 0;
+                right: 0 !important;
+                top: 0 !important;
+            }
+        }
     </style>
 </head>
 <body>
     <header>
-        <div class="container">
-            <nav>
-                <div class="logo">ESGenius</div>
-                <div><a href="../index.html" style="text-decoration:none;color:#2d5a27;font-weight:600">Home</a></div>
-            </nav>
+        <div class="header-container">
+            <div class="logo">ESGenius</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../index.html#features">Features</a></li>
+                <li><a href="../solutions.html">Solutions</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="../index.html#contact" class="contact-btn">Contact</a>
+                <a href="#" class="pricing-btn">Pricing</a>
+            </div>
         </div>
     </header>
 
-    <main class="container">
-        <a class="back" href="../index.html#features">← Back to Features</a>
-        <div class="content">
-            <img src="../assets/env.svg" alt="Environmental" style="width:84px;height:84px;margin-bottom:12px;">
-            <h1>Environmental Tracking</h1>
-            <p>Monitor carbon footprint, energy consumption, waste management, and environmental KPIs with real-time data collection and analysis.</p>
-            <p>Detailed environmental tracking includes scope 1/2/3 emissions mapping, site-level energy monitoring, IoT integrations for meters and sensors, customizable baselines, and trend reporting suitable for audits and investor disclosure.</p>
-            <p>Our platform enables automated ingestion from energy meters and IoT devices, normalization across sites, baseline creation, and anomaly detection to highlight unexpected consumption. You can generate time-series analyses, compare facilities, and export validated datasets for compliance and assurance.</p>
-            <p>For organizations targeting net-zero, Environmental Tracking supports granular measurement and the documentation required for science-based target submissions and external assurance activities.</p>
-        </div>
-        <footer>
-            <p>&copy; 2025 ESGenius Technology Solutions</p>
-        </footer>
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Say Hello to the All-New ESGenius Environmental Tracking</h1>
+                <p class="hero-subtitle">Monitor carbon footprint, energy consumption, waste management, and environmental KPIs with real-time data collection and analysis powered by advanced IoT integrations.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">Start Tracking</a>
+                    <a href="#" class="btn-secondary">View Demo</a>
+                </div>
+            </div>
+            
+            <div class="product-showcase">
+                <div class="product-device"></div>
+                
+                <div class="notification">
+                    <div class="notification-icon">🌱</div>
+                    <div class="notification-content">
+                        <div class="notification-text">Carbon Emissions Reduced</div>
+                        <div class="notification-time">March 15, 2025, 2:45 PM, CST</div>
+                    </div>
+                </div>
+                
+                <div class="notification">
+                    <div class="notification-icon">💧</div>
+                    <div class="notification-content">
+                        <div class="notification-text">Water Usage Optimized</div>
+                        <div class="notification-time">April 18, 2025, 11:20 AM, CST</div>
+                    </div>
+                </div>
+                
+                <div class="notification">
+                    <div class="notification-icon">⚡</div>
+                    <div class="notification-content">
+                        <div class="notification-text">Energy Efficiency Alert</div>
+                        <div class="notification-time">April 22, 2025, 3:15 PM, CST</div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+    
+    <section class="features-section">
+        <div class="features-container">
+            <h2 class="features-title">Leading companies trust ESGenius for environmental monitoring</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Real-Time Monitoring</h3>
+                    <p>Track scope 1/2/3 emissions mapping, site-level energy monitoring with IoT integrations for meters and sensors with customizable baselines.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Carbon Footprint Analysis</h3>
+                    <p>Comprehensive carbon tracking across all operations with automated calculations and trend reporting for environmental audits.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Waste Management</h3>
+                    <p>Monitor and optimize waste streams with detailed tracking, reduction targets, and circular economy metrics for sustainability goals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 </body>
 </html>

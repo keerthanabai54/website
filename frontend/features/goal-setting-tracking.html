@@ -5,40 +5,625 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Goal Setting & Tracking — ESGenius</title>
     <style>
-        body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;color:#111;background:#f8fafc}
-        .container{max-width:1000px;margin:40px auto;padding:0 20px}
-        header{background:white;padding:18px 0;box-shadow:0 2px 6px rgba(0,0,0,0.04)}
-        .logo{font-weight:800;color:#2d5a27;display:flex;align-items:center;gap:10px}
-        nav{display:flex;justify-content:space-between;align-items:center}
-        .content{background:white;border-radius:12px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,0.06)}
-        h1{font-size:1.8rem;color:#0f172a;margin-bottom:0.5rem}
-        p{color:#475569;line-height:1.7}
-        .back{display:inline-block;margin-bottom:1rem;color:#2d5a27;text-decoration:none;font-weight:600}
-        footer{margin-top:40px;text-align:center;color:#94a3b8}
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0d4f3c 0%, #1a5f4a 100%);
+            color: white;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            background: white;
+            padding: 16px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0d4f3c;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #0d4f3c;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .contact-btn {
+            background: #22c55e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .pricing-btn {
+            background: #16a34a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Main Hero Section */
+        .hero-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: white;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .btn-primary {
+            background: #22c55e;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary {
+            background: #16a34a;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary:hover {
+            background: #15803d;
+            transform: translateY(-2px);
+        }
+        
+        /* Product Showcase */
+        .product-showcase {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .product-device {
+            width: 450px;
+            height: 320px;
+            background: linear-gradient(135deg, #1f2937, #374151);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        
+        .product-device::before {
+            content: '📊';
+            font-size: 5rem;
+        }
+        
+        /* Notification Badges */
+        .notification {
+            position: absolute;
+            background: white;
+            border-radius: 12px;
+            padding: 14px 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 280px;
+        }
+        
+        .notification-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 2px;
+        }
+        
+        .notification-time {
+            font-size: 13px;
+            color: #6b7280;
+        }
+        
+        .notification:nth-child(1) {
+            top: 30px;
+            right: -60px;
+        }
+        
+        .notification:nth-child(2) {
+            top: 140px;
+            right: -90px;
+        }
+        
+        .notification:nth-child(3) {
+            top: 250px;
+            right: -70px;
+        }
+        
+        .notification:nth-child(1) .notification-icon {
+            background: #ef4444;
+        }
+        
+        .notification:nth-child(2) .notification-icon {
+            background: #f59e0b;
+        }
+        
+        .notification:nth-child(3) .notification-icon {
+            background: #10b981;
+        }
+        
+        /* Features Section - SUPER ATTRACTIVE */
+        .features-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .features-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(34,197,94,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(59,130,246,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(168,85,247,0.1) 0%, transparent 50%);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .features-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #1e293b, #0f172a, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            animation: slideDown 1s ease;
+        }
+        
+        .features-subtitle {
+            font-size: 1.3rem;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 80px;
+            animation: slideDown 1s ease 0.2s both;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 28px;
+            padding: 50px 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            animation: cardSlideUp 0.8s ease;
+        }
+        
+        @keyframes cardSlideUp {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #22c55e, #3b82f6, #a855f7, #22c55e);
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 40px 100px rgba(34,197,94,0.2);
+            border-color: rgba(34,197,94,0.3);
+        }
+        
+        .feature-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            font-size: 3rem;
+            box-shadow: 0 15px 40px rgba(34,197,94,0.4);
+            animation: iconBounce 2s ease-in-out infinite;
+            position: relative;
+        }
+        
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(5deg); }
+        }
+        
+        .feature-icon::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #22c55e, #3b82f6, #a855f7, #22c55e);
+            border-radius: 27px;
+            z-index: -1;
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .feature-card:hover .feature-icon::after {
+            opacity: 1;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .feature-card h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card p {
+            color: #64748b;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .feature-stats {
+            display: flex;
+            gap: 25px;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            animation: countUp 2s ease;
+        }
+        
+        @keyframes countUp {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .feature-badge {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(34,197,94,0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .notification {
+                position: relative;
+                margin: 20px 0;
+                right: 0 !important;
+                top: 0 !important;
+            }
+            
+            .features-title {
+                font-size: 2.5rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
     <header>
-        <div class="container">
-            <nav>
-                <div class="logo">ESGenius</div>
-                <div><a href="../index.html" style="text-decoration:none;color:#2d5a27;font-weight:600">Home</a></div>
-            </nav>
+        <div class="header-container">
+            <div class="logo">ESGenius</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../index.html#features">Features</a></li>
+                <li><a href="../solutions.html">Solutions</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="../index.html#contact" class="contact-btn">Contact</a>
+                <a href="#" class="pricing-btn">Pricing</a>
+            </div>
         </div>
     </header>
 
-    <main class="container">
-        <a class="back" href="../index.html#features">← Back to Features</a>
-        <div class="content">
-            <img src="../assets/goals.svg" alt="Goals" style="width:84px;height:84px;margin-bottom:12px;">
-            <h1>Goal Setting & Tracking</h1>
-            <p>Set science-based targets, track progress toward sustainability goals, and receive actionable recommendations for improvement.</p>
-            <p>Target-setting workflows, owner assignments, action logs, automated reminders, and progress dashboards aligned with science-based targets and organizational goals.</p>
-            <p>Assign owners, set milestones, and monitor progress with automated reminders and evidence capture to support internal governance and external reporting.</p>
-        </div>
-        <footer>
-            <p>&copy; 2025 ESGenius Technology Solutions</p>
-        </footer>
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Say Hello to the All-New ESGenius Goal Setting & Tracking</h1>
+                <p class="hero-subtitle">The all-new ESGenius Goal Setting & Tracking provides peace of mind for you and your organization using powerful AI to significantly reduce ESG risks via our Advanced Target Management System & Progress Monitoring System.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">Pricing</a>
+                    <a href="#" class="btn-secondary">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="product-showcase">
+                <div class="product-device"></div>
+                
+                <div class="notification">
+                    <div class="notification-icon">!</div>
+                    <div class="notification-content">
+                        <div class="notification-text">Carbon Target Alert</div>
+                        <div class="notification-time">March 10, 2025, 1:31 PM, CST</div>
+                    </div>
+                </div>
+                
+                <div class="notification">
+                    <div class="notification-icon">⚠</div>
+                    <div class="notification-content">
+                        <div class="notification-text">Goal Deadline Approaching</div>
+                        <div class="notification-time">April 21, 2025, 9:43 AM, CST</div>
+                    </div>
+                </div>
+                
+                <div class="notification">
+                    <div class="notification-icon">✓</div>
+                    <div class="notification-content">
+                        <div class="notification-text">Target Achieved</div>
+                        <div class="notification-time">April 25, 2025, 4:25 PM, CST</div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+    
+    <section class="features-section">
+        <div class="features-container">
+            <h2 class="features-title">Leading ESG companies trust ESGenius</h2>
+            <p class="features-subtitle">Powerful features designed to accelerate your sustainability journey</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-badge">Popular</div>
+                    <div class="feature-icon">🎯</div>
+                    <h3>Science-Based Targets</h3>
+                    <p>Set and track science-based targets aligned with SBTi guidelines for comprehensive sustainability management and regulatory compliance.</p>
+                    <div class="feature-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">95%</span>
+                            <span class="stat-label">Accuracy</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Frameworks</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-badge">Real-time</div>
+                    <div class="feature-icon">📊</div>
+                    <h3>Live Monitoring</h3>
+                    <p>Monitor progress with live dashboards and automated data collection from multiple ESG data sources across your organization.</p>
+                    <div class="feature-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Tracking</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">Metrics</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-badge">Automated</div>
+                    <div class="feature-icon">📋</div>
+                    <h3>Smart Reporting</h3>
+                    <p>Generate compliance reports that meet GRI, SASB, TCFD requirements with automated workflows and data validation.</p>
+                    <div class="feature-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">80%</span>
+                            <span class="stat-label">Time Saved</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Standards</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </body>
 </html>

@@ -4,32 +4,475 @@
     <meta charset="UTF-8">
     <title>Solutions | ESGenius</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css?family=Inter:400,600&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', Arial, sans-serif; background: #f8fafc; color: #1e293b; margin:0; padding:0; }
-        header { background: rgba(255,255,255,0.95); box-shadow: 0 2px 20px rgba(0,0,0,0.04); }
-        nav.container { display:flex; align-items:center; justify-content:space-between; max-width:1200px; margin:0 auto; padding:1.2rem 2rem; }
-        .logo { display:flex; align-items:center; gap:0.5rem; }
-        .logo-icon{ width:40px; height:40px; border-radius:8px; object-fit:contain; background:none; }
-        .logo-text{ font-weight:700; font-size:1.3rem; color:#2d5a27; }
-        .nav-links{ list-style:none; display:flex; gap:1.4rem; margin:0; padding:0; }
-        .nav-links a{ color:#2d5a27; text-decoration:none; font-weight:500; }
-        .cta-button{ background: linear-gradient(90deg,#2d5a27 60%,#a3e635 100%); color:#fff; border:none; border-radius:8px; padding:0.6rem 1rem; font-weight:600; }
-        main{ max-width:1000px; margin:3rem auto; background:#fff; border-radius:12px; padding:2rem; box-shadow:0 8px 32px rgba(0,0,0,0.06); }
-        h1,h2{ color:#2d5a27; }
-        .solutions-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin-top:1.25rem; }
-        .solution-card{ background:#fbfdff; border:1px solid #e6eef0; border-radius:10px; padding:1.1rem; }
-        .solution-card h3{ margin:0 0 0.5rem 0; font-size:1.05rem; }
-        footer{ background:#f1f5f9; color:#64748b; text-align:center; padding:1rem 0; border-top:1px solid #e2e8f0; }
-        @media(max-width:700px){ nav.container, main{ padding:1rem } }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #22c55e 100%);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes logoGlow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(34,197,94,0.3)); }
+            50% { filter: drop-shadow(0 0 15px rgba(34,197,94,0.6)); }
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #22c55e;
+            transform: translateY(-2px);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(34,197,94,0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(34,197,94,0.5);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(34,197,94,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(59,130,246,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(168,85,247,0.2) 0%, transparent 50%);
+            animation: heroFloat 8s ease-in-out infinite;
+        }
+        
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+        
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #22c55e, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleSlide 1.2s ease;
+        }
+        
+        @keyframes titleSlide {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: subtitleFade 1.2s ease 0.3s both;
+        }
+        
+        @keyframes subtitleFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 0.95; transform: translateY(0); }
+        }
+        
+        /* Solutions Section */
+        .solutions-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .solutions-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(34,197,94,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(59,130,246,0.1) 0%, transparent 50%);
+            animation: solutionsFloat 10s ease-in-out infinite;
+        }
+        
+        @keyframes solutionsFloat {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(20px); }
+        }
+        
+        .solutions-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .solutions-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #1e293b, #0f172a, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            animation: titleBounce 1s ease;
+        }
+        
+        @keyframes titleBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .solutions-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #64748b;
+            margin-bottom: 4rem;
+            animation: subtitleSlide 1s ease 0.2s both;
+        }
+        
+        @keyframes subtitleSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .solution-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            padding: 2.5rem 2rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            animation: cardFloat 0.8s ease;
+        }
+        
+        @keyframes cardFloat {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #22c55e, #3b82f6, #a855f7, #22c55e);
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 30px 80px rgba(34,197,94,0.2);
+            border-color: rgba(34,197,94,0.3);
+        }
+        
+        .solution-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 30px rgba(34,197,94,0.4);
+            animation: iconSpin 3s ease-in-out infinite;
+            position: relative;
+        }
+        
+        @keyframes iconSpin {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.1); }
+        }
+        
+        .solution-icon::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #22c55e, #3b82f6, #a855f7, #22c55e);
+            border-radius: 21px;
+            z-index: -1;
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .solution-card:hover .solution-icon::after {
+            opacity: 1;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .solution-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .solution-card p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            position: relative;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 70%, rgba(34,197,94,0.2) 0%, transparent 50%);
+            animation: ctaGlow 6s ease-in-out infinite;
+        }
+        
+        @keyframes ctaGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .cta-text {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ffffff, #f0fdf4);
+            color: #16a34a;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 25px rgba(255,255,255,0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255,255,255,0.4);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255,255,255,0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-title { font-size: 2.8rem; }
+            .solutions-title { font-size: 2.5rem; }
+            .solutions-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+        }
+        
+        /* Animation delays for staggered effect */
+        .solution-card:nth-child(1) { animation-delay: 0s; }
+        .solution-card:nth-child(2) { animation-delay: 0.1s; }
+        .solution-card:nth-child(3) { animation-delay: 0.2s; }
+        .solution-card:nth-child(4) { animation-delay: 0.3s; }
+        .solution-card:nth-child(5) { animation-delay: 0.4s; }
+        .solution-card:nth-child(6) { animation-delay: 0.5s; }
+        .solution-card:nth-child(7) { animation-delay: 0.6s; }
+        .solution-card:nth-child(8) { animation-delay: 0.7s; }
+        .solution-card:nth-child(9) { animation-delay: 0.8s; }
+        .solution-card:nth-child(10) { animation-delay: 0.9s; }
     </style>
 </head>
 <body>
     <header>
-        <nav class="container">
+        <div class="header-container">
             <div class="logo">
-                <img src="assets/logo1.png" alt="ESGenius Logo" class="logo-icon">
-                <span class="logo-text">ESGenius</span>
+                <img src="assets/logo1.png" alt="ESGenius Logo" style="width:40px; height:40px; border-radius:8px; object-fit:contain;">
+                <span>ESGenius</span>
             </div>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
@@ -39,36 +482,112 @@
                 <li><a href="index.html#technology">Technology</a></li>
                 <li><a href="index.html#contact">Contact</a></li>
             </ul>
-            <a href="#" class="cta-button" onclick="openAuthModal()">Login / Sign Up</a>
-        </nav>
+            <a href="#" class="cta-button" onclick="openAuthModal()">Login</a>
+        </div>
     </header>
 
-    <main>
-        <h1>Solutions</h1>
-        <p style="color:#334155;">Our modular solutions help organizations manage ESG across operations, reporting and governance.</p>
-
-        <div class="solutions-grid">
-            <div class="solution-card"><h3>ESG Data Management</h3><p>Centralize ESG data collection, validation and storage from multiple sources.</p></div>
-            <div class="solution-card"><h3>Sustainability Reporting</h3><p>Generate audit-ready reports aligned to GRI, SASB, TCFD and local frameworks.</p></div>
-            <div class="solution-card"><h3>Carbon Tracking</h3><p>Measure and monitor scope 1, 2 and 3 emissions with clear KPIs and trends.</p></div>
-            <div class="solution-card"><h3>Energy, Water & Waste Monitoring</h3><p>Track utilities and waste streams to identify reduction opportunities.</p></div>
-            <div class="solution-card"><h3>Compliance Automation</h3><p>Automate controls, alerts and evidence collection for regulatory adherence.</p></div>
-            <div class="solution-card"><h3>AI Insights</h3><p>Leverage AI to forecast ESG risks, detect anomalies and prioritize actions.</p></div>
-            <div class="solution-card"><h3>Social Impact Tracking</h3><p>Capture workforce, diversity and community impact metrics across locations.</p></div>
-            <div class="solution-card"><h3>Governance & Risk</h3><p>Manage policies, risk registers and board-level reporting workflows.</p></div>
-            <div class="solution-card"><h3>Workflows</h3><p>Implement role-based workflows, approvals and automatic reminders.</p></div>
-            <div class="solution-card"><h3>Supplier ESG</h3><p>Assess and monitor supplier ESG performance and onboarding risk.</p></div>
+    <section class="hero-section">
+        <div class="hero-container">
+            <h1 class="hero-title">Complete ESG Business Solutions</h1>
+            <p class="hero-subtitle">End-to-end ESG transformation packages designed for different industries, company sizes, and compliance requirements. Choose the solution that fits your business needs.</p>
         </div>
-    </main>
+    </section>
+
+    <section class="solutions-section">
+        <div class="solutions-container">
+            <h2 class="solutions-title">Industry-Specific ESG Solutions</h2>
+            <p class="solutions-subtitle">Complete business packages tailored for your industry and organizational needs</p>
+            
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-icon">🏭</div>
+                    <h3>Manufacturing ESG Suite</h3>
+                    <p>Complete ESG solution for manufacturing companies including emissions tracking, supply chain monitoring, worker safety, and regulatory compliance for industrial operations.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">💻</div>
+                    <h3>Technology Company Package</h3>
+                    <p>ESG solution designed for tech companies focusing on digital carbon footprint, data center efficiency, diversity & inclusion, and responsible AI governance.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">🏦</div>
+                    <h3>Financial Services Solution</h3>
+                    <p>Comprehensive ESG package for banks and financial institutions including sustainable finance, climate risk assessment, and regulatory reporting (TCFD, EU Taxonomy).</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">🏢</div>
+                    <h3>Enterprise ESG Platform</h3>
+                    <p>Full-scale ESG transformation solution for large enterprises with multi-location operations, complex supply chains, and comprehensive stakeholder management.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">🏪</div>
+                    <h3>SME ESG Starter</h3>
+                    <p>Affordable ESG solution for small and medium enterprises focusing on essential compliance, basic reporting, and sustainability fundamentals to get started.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">🌍</div>
+                    <h3>Global Compliance Solution</h3>
+                    <p>Multi-jurisdiction ESG solution for multinational companies managing compliance across different regions with localized reporting and regulatory requirements.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">📈</div>
+                    <h3>ESG Investment Platform</h3>
+                    <p>Specialized solution for investment firms and asset managers to evaluate, monitor, and report on ESG performance of portfolio companies and investments.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">🚛</div>
+                    <h3>Supply Chain ESG Suite</h3>
+                    <p>End-to-end supply chain sustainability solution including supplier assessment, risk monitoring, ethical sourcing, and supply chain transparency reporting.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">🎯</div>
+                    <h3>Net Zero Transformation</h3>
+                    <p>Complete carbon neutrality solution including science-based target setting, decarbonization roadmaps, carbon offset management, and net zero reporting.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">📊</div>
+                    <h3>ESG Reporting & Analytics</h3>
+                    <p>Comprehensive reporting solution with automated data collection, multi-framework compliance (GRI, SASB, TCFD), and advanced ESG analytics and benchmarking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2 class="cta-title">Ready to Transform Your ESG Journey?</h2>
+            <p class="cta-text">Join leading organizations who trust ESGenius for their sustainability management and compliance needs.</p>
+            <div class="cta-buttons">
+                <a href="index.html#contact" class="btn-primary">Get Started Today</a>
+                <a href="about.html" class="btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
 
     <footer>
         <div class="container">
-            <p>&copy; 2025 ESGenius Technology Solutions. All rights reserved.</p>
+            <p>&copy; 2025 ESGenius Technology Solutions. All rights reserved. | Innovating for a sustainable future.</p>
+            <p style="margin-top: 10px;">
+                <a href="https://www.esgenius.com" target="_blank" style="color: #22c55e; text-decoration: none; font-weight: 600;">
+                    www.esgenius.com
+                </a>
+            </p>
         </div>
     </footer>
 
     <script>
-        function openAuthModal(){ /* preserved placeholder to keep behavior consistent */ }
+        function openAuthModal() {
+            alert('🔐 Login modal would open here in a real implementation.');
+        }
     </script>
 </body>
 </html>
